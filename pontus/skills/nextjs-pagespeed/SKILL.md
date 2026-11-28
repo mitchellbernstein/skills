@@ -1,6 +1,6 @@
 ---
 name: nextjs-pagespeed
-description: Audits and optimizes Next.js App Router sites (especially on Vercel) to achieve a 100 Google PageSpeed Insights score without killing visual design, based on Pontus Abrahamsson's (@pontusab) Ramp Labs PageSpeed SKILL.md. Use when investigating or fixing PageSpeed scores, Core Web Vitals, LCP, INP, CLS, render-blocking CSS/fonts, next/image sizing, RSC client boundaries, or caching.
+description: "Audits and optimizes Next.js App Router sites (especially on Vercel) to achieve a 100 Google PageSpeed Insights score without killing visual design, based on Pontus Abrahamsson's (@pontusab) Ramp Labs PageSpeed SKILL.md. Use when investigating or fixing PageSpeed scores, Core Web Vitals, LCP, INP, CLS, render-blocking CSS/fonts, next/image sizing, RSC client boundaries, or caching."
 ---
 
 # Next.js 100 PageSpeed — Without Killing Your Design (`@pontusab`)

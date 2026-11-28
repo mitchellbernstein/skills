@@ -1,6 +1,6 @@
 ---
 name: bun-fast-ci
-description: Migrates JavaScript/TypeScript repositories to native Bun tooling (bun test, bun check, bun lint, bun fmt, bunfig.toml, and native Bun APIs) and restructures CI pipelines + local git hooks to finish in under 1 minute without weakening checks. Use when speeding up slow CI, migrating from npm/pnpm/yarn/Vitest/Jest/ESLint/Prettier/tsc to Bun, sharding tests, or adding fast pre-commit hooks.
+description: "Migrates JavaScript/TypeScript repositories to native Bun tooling (bun test, bun check, bun lint, bun fmt, bunfig.toml, and native Bun APIs) and restructures CI pipelines + local git hooks to finish in under 1 minute without weakening checks. Use when speeding up slow CI, migrating from npm/pnpm/yarn/Vitest/Jest/ESLint/Prettier/tsc to Bun, sharding tests, or adding fast pre-commit hooks."
 ---
 
 # Bun Fast CI & Native Toolchain (`@pontusab` Sub-1-Minute Playbook)

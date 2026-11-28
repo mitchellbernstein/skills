@@ -25,6 +25,48 @@ The catalog records intended harness compatibility. Read a skill's own `SKILL.md
 before installing or running it; compatibility metadata does not grant permissions
 or make an unsafe skill safe.
 
+## One-liner installs (by pack or individual skill)
+
+Install **only** the pack or individual skill you want—without pulling unrelated or older skills in the repo.
+
+### Packs
+
+```sh
+# Pontus pack (all 4 Bun / fast CI / PageSpeed / smooth web app skills):
+npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus -g -y
+# or without Node:
+curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- pontus
+
+# Astra pack for Codex (astra-autonomy, astra-instruction-audit, astra-delegation):
+curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- --agent codex astra
+
+# cstack plugin for Claude Code:
+claude plugin marketplace add mitchellbernstein/skills && claude plugin install cstack@mitchell-skills
+
+# Pontus plugin for Claude Code:
+claude plugin marketplace add mitchellbernstein/skills && claude plugin install pontus@mitchell-skills
+```
+
+### Individual skills (`npx skills` or `install.sh`)
+
+```sh
+# Pontus skills (pick any one):
+npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill pontus-kickoff -g -y
+npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill bun-fast-ci -g -y
+npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill instant-smooth-webapp -g -y
+npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill nextjs-pagespeed -g -y
+
+# Shared cross-harness skills (pick any one):
+npx skills add https://github.com/mitchellbernstein/skills/tree/main/shared --skill delegate-to-agent -g -y
+npx skills add https://github.com/mitchellbernstein/skills/tree/main/shared --skill record-browser-proof -g -y
+npx skills add https://github.com/mitchellbernstein/skills/tree/main/shared --skill audit-email-deliverability -g -y
+npx skills add https://github.com/mitchellbernstein/skills/tree/main/shared --skill setup-xai-twilio-cloudflare-sip -g -y
+
+# Zero-Node curl | sh alternative (pass 1+ skill names; optional --agent claude|codex|cursor|agents):
+curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- bun-fast-ci
+curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- --list
+```
+
 ## Pull only what a harness needs
 
 Use sparse checkout to avoid downloading unrelated harness skills:

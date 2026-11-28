@@ -1,6 +1,6 @@
 ---
 name: pontus-kickoff
-description: Scaffolds new high-speed web apps and Bun monorepos using Pontus Abrahamsson's (@pontusab) opinionated stacks, directory layouts, bunfig.toml, strict linting/hooks, and CI byte budgets. Use when kicking off a new web project, choosing a modern React/Next.js/Bun stack, setting up a Turborepo + Bun monorepo, scaffolding a fast client-rendered SPA, or initializing project rules and guardrails from commit one.
+description: "Scaffolds new high-speed web apps and Bun monorepos using Pontus Abrahamsson's (@pontusab) opinionated stacks, directory layouts, bunfig.toml, strict linting/hooks, and CI byte budgets. Use when kicking off a new web project, choosing a modern React/Next.js/Bun stack, setting up a Turborepo + Bun monorepo, scaffolding a fast client-rendered SPA, or initializing project rules and guardrails from commit one."
 ---
 
 # Pontus Kickoff (`@pontusab` Project Blueprint)

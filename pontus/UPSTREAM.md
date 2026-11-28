@@ -23,7 +23,7 @@
 3. Filter strictly for concrete, reusable engineering guidance (Bun, build/CI speed, React/Next.js/Vite/TanStack patterns, UI smoothness/latency, agent workflows, prompts, or config snippets). Ignore casual replies, hiring/launch promos without technical takeaways, or duplicates.
 4. If actionable updates exist:
    - Fold incremental tips/benchmarks/snippets into the matching skill under `pontus/skills/<skill>/` (updating `SKILL.md` or `references/`), **or** author a new focused skill `pontus/skills/<new-skill>/SKILL.md` when `@pontusab` covers a distinct new topic.
-   - Validate all skills with `python3 scripts/package-claude-app-skills.py pontus /tmp/pontus-validate` (must exit 0).
+   - Always wrap YAML frontmatter `description: "..."` in double quotes (so colons never break `npx skills add`), and validate all skills with `python3 scripts/package-claude-app-skills.py pontus /tmp/pontus-validate` (must exit 0).
    - Update `Last synced tweet ID`, `Last synced tweet timestamp`, `Last checked`, and the changelog below (and `pontus/README.md`, root `README.md`, and `catalog.yaml` if a new skill was added).
    - Commit and push cleanly to `origin main`.
    - Run `python3 scripts/install-pontus-local.py --pull` to pull `origin/main` and install into Antigravity (`~/.gemini/config/plugins/pontus`) and `~/.agents/skills/`.

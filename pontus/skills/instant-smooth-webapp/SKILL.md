@@ -1,6 +1,6 @@
 ---
 name: instant-smooth-webapp
-description: Audits and upgrades React/web apps (and Electron/Tauri desktop shells) to feel instant, fluid, and native using Pontus Abrahamsson's (@pontusab) Glass and Midday patterns: skipping React.lazy's 300ms delay, pre-hover route prediction (getPredictedEvents / ForesightJS), Linear-style local sync, zero-render drag gestures, streaming UI speed, Cmd+K/composer UX, and SPA skew protection. Use when making an existing or new web app faster, snappier, smoother, or more responsive.
+description: "Audits and upgrades React/web apps (and Electron/Tauri desktop shells) to feel instant, fluid, and native using Pontus Abrahamsson's (@pontusab) Glass and Midday patterns: skipping React.lazy's 300ms delay, pre-hover route prediction (getPredictedEvents / ForesightJS), Linear-style local sync, zero-render drag gestures, streaming UI speed, Cmd+K/composer UX, and SPA skew protection. Use when making an existing or new web app faster, snappier, smoother, or more responsive."
 ---
 
 # Instant & Smooth Web App Playbook (`@pontusab` Glass & Midday Craft)
