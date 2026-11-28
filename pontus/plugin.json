@@ -1,0 +1,17 @@
+{
+  "name": "pontus",
+  "displayName": "Pontus (@pontusab)",
+  "version": "0.1.0",
+  "description": "Kick off new fast web apps or speed up existing ones with Pontus Abrahamsson's (@pontusab) Bun, sub-1-minute CI, Next.js 100 PageSpeed, and instant UI smoothness playbooks.",
+  "author": {
+    "name": "Pontus Abrahamsson (@pontusab)",
+    "url": "https://x.com/pontusab"
+  },
+  "homepage": "https://x.com/pontusab",
+  "repository": "https://github.com/mitchellbernstein/skills",
+  "suggestedPrompts": [
+    "Kick off a new fast web app or Bun monorepo using pontus-kickoff",
+    "Migrate this repo to Bun and get CI under 1 minute with bun-fast-ci",
+    "Audit this app for instant navigation and smooth interactions with instant-smooth-webapp"
+  ]
+}

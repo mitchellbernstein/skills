@@ -1,0 +1,83 @@
+---
+name: bun-fast-ci
+description: Migrates JavaScript/TypeScript repositories to native Bun tooling (bun test, bun check, bun lint, bun fmt, bunfig.toml, and native Bun APIs) and restructures CI pipelines + local git hooks to finish in under 1 minute without weakening checks. Use when speeding up slow CI, migrating from npm/pnpm/yarn/Vitest/Jest/ESLint/Prettier/tsc to Bun, sharding tests, or adding fast pre-commit hooks.
+---
+
+# Bun Fast CI & Native Toolchain (`@pontusab` Sub-1-Minute Playbook)
+
+Make a repository's local workflow and CI pipeline as fast as possible (**< 1 min median, < 2 min p95** on PRs; **< 9s** locally) **without letting CI lie**.
+
+Read [references/sub-1min-ci-prompt.md](./references/sub-1min-ci-prompt.md) for Pontus's verbatim CI restructure specification, `TimeSequencer` shard balancer, and `lefthook.yml` template.
+
+---
+
+## Binding Guardrails (Outrank Speed)
+
+1. **Full suite gates `main`**: Diff-based test selection (`bun test --changed`) only narrows PR feedback. The full test suite must run in a merge queue or `main` gate before code lands.
+2. **Never hide failures**: No automatic retries, no wider timeouts, no `.skip`ped tests. A flaky test has a bug (shared state, race condition, clock leak) — find and fix it.
+3. **Never check less**: Lint rules and required checks only stay equal or grow stricter. Never delete tests covering authorization, privacy/tenant isolation, migrations, or concurrency.
+4. **Side-by-side verification before switching tools**: Before deleting an old tool (`eslint`, `prettier`, `tsc`, `vitest`), run the old and new tool side-by-side once, surface any gap the new tool misses, and record measured before/after wall-clock times.
+
+---
+
+## Workflow
+
+### Phase 1 — Measure First (No Blind Edits)
+1. Inspect `package.json`, lockfiles, `.github/workflows/*` (or Buildkite/CI configs), git hooks, and test configs.
+2. If CI history is accessible (`gh run list --limit 150 --json ...`), split every job into **waiting**, **setup**, and **running** at p50 and p95. Attack the largest time bucket first (a 5-second lint job queued for 6 minutes on cold runners is a 6-minute problem, not a lint problem).
+3. Benchmark current local baseline timings for `install`, `fmt`, `lint`, `typecheck`, `test`, and `build`.
+
+### Phase 2 — Migrate to Native Bun Tooling
+Apply each swap in isolated, verifiable steps:
+
+| Legacy Tool / Package | Native Bun Replacement | Target Budget / Notes |
+| :--- | :--- | :--- |
+| `npm` / `yarn` / `pnpm` | `bun install` + `bun.lock` | Add `linker = "isolated"` & `globalStore = true` in `bunfig.toml` (`3×` faster install) |
+| `prettier` / `oxfmt` | `bun fmt` (`bun fmt --check`) | **< 1s** (`100×` faster than Prettier: `0.07s` vs `7.0s`) |
+| `eslint` / standalone `oxlint` | `bun lint` (reads `.oxlintrc.json`) | **< 1s** (`0.21s` vs `5.21s`); turn on every applicable rule |
+| `tsc --noEmit` | `bun check` (TS 7) or `tsrs --fast` | **< 5s** (`~0.5s` on 2,000 files vs `16.7s` on legacy `tsc`) |
+| `vitest` / `jest` | `bun test` | **< 30s/shard** (`12×` faster; test files can keep `import { ... } from "vitest"`) |
+| `jsdom` | `turbo-dom` (or `happy-dom`) | `4.8×` faster DOM boot (`0.22s` vs `jsdom`) |
+| `Playwright` (where drop-in fits) | `Flashwright` or sharded Playwright | `3×` faster E2E execution |
+| `husky` + `lint-staged` | `hk` (Rust) or `lefthook` (Go) | **< 9s** total local hook budget |
+| `tsx` / `ts-node` / `nodemon` | `bun` / `bun --watch` / `bun --hot` | Zero transpiler wrapper overhead |
+| Bloated runtime deps (when touching backend) | Native Bun APIs | `pg`/`mysql2` → `Bun.sql`, `better-sqlite3` → `bun:sqlite`, `ioredis` → `Bun.redis`, `@aws-sdk/client-s3` → `Bun.s3`, `bcrypt` → `Bun.password`, `dotenv` → built-in, `fast-glob` → `Bun.Glob`, `execa` → `Bun.$`, `ws`/`express` → `Bun.serve`, `js-yaml` → `Bun.YAML`, `marked` → `Bun.markdown`, `tar` → `Bun.Archive` |
+
+Delete superseded packages and config bloat once parity is verified. If a required feature is only in Bun Canary, pin that exact canary version in `packageManager` / CI.
+
+### Phase 3 — Restructure CI for Sub-1-Minute Feedback
+Hit these explicit per-stage budgets:
+1. **Waiting (< 5s)**: Cancel superseded in-progress runs on new branch commits (`concurrency.cancel-in-progress: true`). Recommend warm runners (e.g., Blacksmith / Buildkite) on the escalation list if GitHub-hosted runner queue time exceeds 5s.
+2. **Setup (< 15s)**:
+   - Use blobless checkout (`filter: blob:none`).
+   - Seed dependency caches from `main` (`>95%` PR cache hit rate) and cache `node_modules` directly alongside the Bun global store, or bake the toolchain into the runner image.
+3. **Parallel Topology (< 35s slowest job)**:
+   - Never chain `lint → typecheck → test → build` sequentially. Run `checks` (folded `fmt --check` + `lint` + `check` reporting all failures at once), `build`, and `test` shards **in parallel**.
+4. **PR Diff Test Selection + Red-Test Proof**:
+   - On PRs, run only reachable tests via `bun test --changed=<merge-base>` (or `turbo run test --affected`), explicitly listing global inputs (`bun.lock`, `tsconfig*`, CI workflow, shared test setup) that trigger a full run.
+   - **Mandatory verification**: Temporarily introduce a real bug in a transitive module, run the diff-selected test command, confirm it **fails red**, then revert the test bug.
+5. **Time-Balanced Shards & Zero-Reload Test Hygiene**:
+   - Isolate modules rather than restarting the whole app process per file; reset state in `afterEach`/`afterAll` and run in random order to expose leaks.
+   - Split any test file taking `> 20s`.
+   - Balance shards using recorded `timings.json` from `main` (LPT longest-first greedy bin packing — see [references/sub-1min-ci-prompt.md](./references/sub-1min-ci-prompt.md)) and assert the union of shards executed 100% of test files.
+   - Buy CPU cores before multiplying shards; match worker concurrency to core count; give each DB-backed shard an isolated throwaway schema/database.
+
+### Phase 4 — Install Fast Local Hooks (< 9s)
+Configure `hk` or `lefthook.yml`:
+- **Pre-commit**: `bun fmt --no-script {staged_files}` (`stage_fixed: true`) + `bunx oxlint --deny-warnings {staged_files}` + `react-doctor --staged --scope changed --blocking error` on frontend TS/TSX.
+- **Pre-push**: Fast local check mirroring CI (`bun check` + `bun test --changed=origin/main`).
+
+---
+
+## Output Format
+
+Deliver incremental, reviewable changes (or one PR per step when requested) and conclude with a measured summary table:
+
+| Stage / Command | Before | After | Budget | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Install (`bun install`) | ... | ... | — | ... |
+| Format + Lint + Typecheck | ... | ... | `< 7s` combined | ... |
+| Test Shard (max) | ... | ... | `< 30s` | ... |
+| End-to-End PR CI (p50 / p95) | ... | ... | `< 60s` / `< 120s` | ... |
+
+Separate any items requiring paid accounts, secrets, or runner billing (e.g., Blacksmith warm runners) into a single escalation list with estimated monthly cost.

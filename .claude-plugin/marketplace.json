@@ -11,6 +11,11 @@
       "name": "cstack",
       "source": "./claude/cstack",
       "description": "Unofficial Claude Code port of cursor/plugins (pstack by Lauren Tan and related packs). Credit to the original authors."
+    },
+    {
+      "name": "pontus",
+      "source": "./pontus",
+      "description": "Bun, sub-1-minute CI, Next.js 100 PageSpeed, and instant/smooth web app skills distilled from Pontus Abrahamsson (@pontusab). Credit to the original author."
     }
   ]
 }

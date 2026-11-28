@@ -18,6 +18,9 @@ harnesses:
   shared:
     path: shared
     description: Skills intended to work across harnesses; verify each SKILL.md.
+  pontus:
+    path: pontus
+    description: Bun, fast CI, Next.js PageSpeed, and smooth web app skill pack distilled from Pontus Abrahamsson (@pontusab).
 
 skills:
   - id: astra-autonomy
@@ -155,5 +158,25 @@ skills:
       - Cursor - thermos, teaching, advisor, ralph-loop, agent-compatibility, create-plugin, orchestrate, cursor-sdk, origin-apps, docs-canvas, pr-review-canvas
     license: MIT
     includes: [skills, agents, hooks]
+    requires: []
+    mutates_workspace: true
+
+  - id: pontus
+    path: pontus
+    canonical_path: pontus
+    kind: skill-pack-and-plugin
+    harnesses: [codex, claude, cursor, grok-build]
+    install: "/plugin marketplace add mitchellbernstein/skills && /plugin install pontus@mitchell-skills"
+    origin: adaptation
+    upstream: https://x.com/pontusab
+    authors:
+      - Pontus Abrahamsson (@pontusab)
+    license: MIT
+    includes: [skills]
+    bundled_skills:
+      - pontus-kickoff
+      - bun-fast-ci
+      - instant-smooth-webapp
+      - nextjs-pagespeed
     requires: []
     mutates_workspace: true

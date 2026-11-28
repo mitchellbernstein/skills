@@ -1,0 +1,34 @@
+# Upstream tracking (`@pontusab`)
+
+`pontus` tracks public engineering posts, threads, X Articles, code snippets, and prompts by **Pontus Abrahamsson ([@pontusab](https://x.com/pontusab))**.
+
+- **Primary feed**: https://x.com/pontusab
+- **Prompt catalog**: https://prompts.one-time-use.com (`tmih06/one-time-use-prompts`)
+- **Last synced tweet ID**: `2126319519157084564`
+- **Last synced tweet timestamp**: `2026-11-27T14:17:33.000Z`
+- **Last synced `one-time-use-prompts` slugs**: `optimize-ci-speed`, `build-fast-client-react-app`
+- **Last checked**: `2026-11-28`
+
+## Current skills in pack
+
+- `pontus-kickoff` — Greenfield SPA & Bun/Turborepo/Next.js monorepo kickoff
+- `bun-fast-ci` — Native Bun toolchain migration & sub-1-minute CI / local git hooks
+- `instant-smooth-webapp` — Perceived zero-latency loading, predictive prefetch, local sync, 0-render gestures & desktop feel
+- `nextjs-pagespeed` — Next.js App Router + Vercel 100 PageSpeed optimization
+
+## Weekly sync procedure
+
+1. Pull latest `main` in `/Users/mitchellbernstein/.gemini/antigravity/scratch/mitchellbernstein-skills`.
+2. Run `python3 scripts/scan-pontus-tweets.py` to collect tweets/threads/articles newer than `Last synced tweet ID` plus any new `@pontusab` entries on `tmih06/one-time-use-prompts`.
+3. Filter strictly for concrete, reusable engineering guidance (Bun, build/CI speed, React/Next.js/Vite/TanStack patterns, UI smoothness/latency, agent workflows, prompts, or config snippets). Ignore casual replies, hiring/launch promos without technical takeaways, or duplicates.
+4. If actionable updates exist:
+   - Fold incremental tips/benchmarks/snippets into the matching skill under `pontus/skills/<skill>/` (updating `SKILL.md` or `references/`), **or** author a new focused skill `pontus/skills/<new-skill>/SKILL.md` when `@pontusab` covers a distinct new topic.
+   - Validate all skills with `python3 scripts/package-claude-app-skills.py pontus /tmp/pontus-validate` (must exit 0).
+   - Mirror `pontus/skills/*` into `/Users/mitchellbernstein/.agents/skills/` so local skills stay current.
+   - Update `Last synced tweet ID`, `Last synced tweet timestamp`, `Last checked`, and the changelog below (and `pontus/README.md`, root `README.md`, and `catalog.yaml` if a new skill was added).
+   - Commit and push to `origin main`.
+5. If no new actionable engineering posts appeared since `Last synced tweet ID`, make no noisy empty commits; simply report that the pack is already up to date.
+
+## Sync changelog
+
+- **2026-11-28** (`2126319519157084564`): Initial `pontus` pack (`pontus-kickoff`, `bun-fast-ci`, `instant-smooth-webapp`, `nextjs-pagespeed`) distilled from 223 timeline posts, 25 threads/code screenshots, 2 X Articles, and 2 `one-time-use.com` prompts.

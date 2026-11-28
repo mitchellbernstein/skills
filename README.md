@@ -9,9 +9,10 @@ codex/      Codex-ready copies and Codex-specific metadata.
 claude/     Claude Code-ready copies and Claude-specific adapters.
 cursor/     Cursor-ready copies and Cursor-specific adapters.
 grok-build/ Grok Build-ready copies and xAI-specific adapters.
+pontus/     Bun, fast CI, PageSpeed & smooth web app pack (@pontusab).
 shared/     Canonical harness-neutral sources.
 catalog.yaml
-.claude-plugin/marketplace.json  Claude Code marketplace (cstack plugin)
+.claude-plugin/marketplace.json  Claude Code marketplace (cstack & pontus plugins)
 ```
 
 Compatible skills are intentionally copied into each harness directory so a
@@ -59,6 +60,7 @@ metadata.
 | [record-browser-proof](shared/record-browser-proof/SKILL.md) | Record browser verification tied to the tested revision. | All four |
 | [setup-xai-twilio-cloudflare-sip](shared/setup-xai-twilio-cloudflare-sip/SKILL.md) | Set up or debug xAI phone routing through Twilio and optional Cloudflare Workers. | All four |
 | [cstack](claude/cstack/README.md) | Claude Code plugin: unofficial port of Cursor's pstack family (103 skills, 17 agents, hooks). **Not original work: see [Attribution](#attribution).** | Claude Code |
+| [pontus](pontus/README.md) | Skill pack & plugin (`pontus-kickoff`, `bun-fast-ci`, `instant-smooth-webapp`, `nextjs-pagespeed`) distilled from [@pontusab](https://x.com/pontusab). **See [Attribution](#attribution).** | All four + Claude plugin |
 
 "All four" means Codex, Claude Code, Cursor, and Grok Build.
 
@@ -87,6 +89,7 @@ Current ports:
 | Here | Original work | Authors | License |
 | --- | --- | --- | --- |
 | [`claude/cstack`](claude/cstack/README.md) | [cursor/plugins](https://github.com/cursor/plugins): pstack, thermos, cursor-team-kit, cli-for-agent, teaching, dyl-stack, advisor, ralph-loop, agent-compatibility, create-plugin, continual-learning, orchestrate, cursor-sdk, origin-apps, grok-voice, docs-canvas, pr-review-canvas | Lauren Tan ([@poteto](https://github.com/poteto)), Eric Zakariasson, Dylan Gattey, and the Cursor team | MIT |
+| [`pontus`](pontus/README.md) | [@pontusab](https://x.com/pontusab) engineering posts, articles & [prompts.one-time-use.com](https://prompts.one-time-use.com) (`optimize-ci-speed`, `build-fast-client-react-app`) | Pontus Abrahamsson ([@pontusab](https://x.com/pontusab)) | MIT |
 
 You're welcome to use any of it. If you use a port, credit its original authors,
 not this repo. To add a port: keep the upstream LICENSE, add a credits section to
@@ -116,4 +119,10 @@ Install only record-browser-proof and audit-email-deliverability from https://gi
 
 ```text
 Install only delegate-to-agent from https://github.com/mitchellbernstein/skills using the claude/ copy for Claude Code. Include bundled files and required skill dependencies. Preserve unrelated installed skills and existing global instructions.
+```
+
+### Install the `pontus` pack (Bun, fast CI & smooth web apps)
+
+```text
+Install the pontus skill pack (pontus-kickoff, bun-fast-ci, instant-smooth-webapp, and nextjs-pagespeed) from https://github.com/mitchellbernstein/skills/tree/main/pontus/skills into my skills directory, including all bundled references/ files, while preserving existing skills.
 ```
