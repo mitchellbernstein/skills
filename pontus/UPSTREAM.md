@@ -24,9 +24,9 @@
 4. If actionable updates exist:
    - Fold incremental tips/benchmarks/snippets into the matching skill under `pontus/skills/<skill>/` (updating `SKILL.md` or `references/`), **or** author a new focused skill `pontus/skills/<new-skill>/SKILL.md` when `@pontusab` covers a distinct new topic.
    - Validate all skills with `python3 scripts/package-claude-app-skills.py pontus /tmp/pontus-validate` (must exit 0).
-   - Mirror `pontus/skills/*` into `/Users/mitchellbernstein/.agents/skills/` so local skills stay current.
    - Update `Last synced tweet ID`, `Last synced tweet timestamp`, `Last checked`, and the changelog below (and `pontus/README.md`, root `README.md`, and `catalog.yaml` if a new skill was added).
-   - Commit and push to `origin main`.
+   - Commit and push cleanly to `origin main`.
+   - Run `python3 scripts/install-pontus-local.py --pull` to pull `origin/main` and install into Antigravity (`~/.gemini/config/plugins/pontus`) and `~/.agents/skills/`.
 5. If no new actionable engineering posts appeared since `Last synced tweet ID`, make no noisy empty commits; simply report that the pack is already up to date.
 
 ## Sync changelog
