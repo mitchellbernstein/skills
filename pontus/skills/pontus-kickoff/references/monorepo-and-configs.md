@@ -127,6 +127,8 @@ app.get("*", (c) => c.env.ASSETS.fetch(new URL("/index.html", c.req.url)));
 export default app;
 ```
 
-## 7. API Versioning & `og:video` Details
+## 7. API Versioning, DB Query Audit & `og:video` Details
 - **API Versioning**: Prefix external routes (`/v1/...`) or pin client-to-API deploys by commit SHA (`https://api.example.com/${GITHUB_SHA}/users`) so rolling deploys never mismatch payloads.
+- **API Database Query & Index Audit (`@pontusab` `optimize-api-database-queries` prompt)**:
+  > Go through my API routes and trace every database query they run. Find the tables that are missing indexes, any N+1 queries and anything that does a full table scan, then add the right indexes so the slow endpoints get faster.
 - **`og:video` Social Cards**: Point `<meta property="og:video" content="https://.../demo.mp4" />` to an MP4 served with `Content-Type: video/mp4` and `206 Partial Content` byte-range support so iMessage and X autoplay inline.

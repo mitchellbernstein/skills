@@ -158,3 +158,21 @@ jobs:
             bun test --randomize
           fi
 ```
+
+---
+
+## 5. Companion Codebase Diet Prompt & Real-World Benchmarks (`@pontusab`)
+
+### Dead-Weight Pruning Prompt (2026-12-06)
+> Delete everything in this codebase that isn't pulling its weight (dead code, unused dependencies, finished feature flags, duplicate helpers) without changing behavior, then show me the before/after.
+
+### Vitest 5.1 Affected-Test Fallback
+If a repository cannot switch off Vitest immediately, Vitest 5.1+ adds `vitest run --since-last-run`, which tracks dependency file `mtime`s since the previous run without requiring Git and keeps re-running previously failed test files until they pass.
+
+### Measured Benchmarks Shared by `@pontusab` (Nov–Dec 2026)
+- **Glass production CI**: frontend CI `6m30s → 50s`, backend + frontend `1m50s` (`~70` hours eliminated across `745` PRs at 1 run/PR).
+- **OSS repo comparisons**:
+  - `oxlint` vs ESLint: `~270×` (`@triggerdotdev`), `~132×` (`@t3dotcodes`), `~100×` (`@cap`), `~60×` (`@dubdotco`)
+  - `bun check` vs `tsc`: `~90×` (`@t3dotcodes`)
+  - `bun fmt` vs Prettier: `~130×` (`@supabase`)
+  - Full check vs ESLint + Prettier + `tsc`: `~230×` (`@twentycrm`)

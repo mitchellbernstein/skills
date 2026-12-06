@@ -4,10 +4,10 @@
 
 - **Primary feed**: https://x.com/pontusab
 - **Prompt catalog**: https://prompts.one-time-use.com (`tmih06/one-time-use-prompts`)
-- **Last synced tweet ID**: `2126319519157084564`
-- **Last synced tweet timestamp**: `2026-11-27T14:17:33.000Z`
-- **Last synced `one-time-use-prompts` slugs**: `optimize-ci-speed`, `build-fast-client-react-app`
-- **Last checked**: `2026-11-28`
+- **Last synced tweet ID**: `2129704784974524611`
+- **Last synced tweet timestamp**: `2026-12-06T22:29:23.000Z`
+- **Last synced `one-time-use-prompts` slugs**: `optimize-ci-speed`, `build-fast-client-react-app`, `optimize-api-database-queries`
+- **Last checked**: `2026-12-06`
 
 ## Current skills in pack
 
@@ -31,4 +31,5 @@
 
 ## Sync changelog
 
+- **2026-12-06** (`2129704784974524611`): Weekly sync across 24 new `@pontusab` posts and 1 new `one-time-use.com` prompt (`optimize-api-database-queries`). Folded Glass (`6m30s → 50s` frontend CI) & OSS `oxlint`/`bun check`/`bun fmt` benchmarks, dead-weight pruning prompt, and Vitest 5.1 `--since-last-run` fallback into `bun-fast-ci`; added initial JS + LCP lazy-load/hover-prefetch audit prompt to `instant-smooth-webapp` and `nextjs-pagespeed`; added DB query/index audit guidance to `pontus-kickoff`.
 - **2026-11-28** (`2126319519157084564`): Initial `pontus` pack (`pontus-kickoff`, `bun-fast-ci`, `instant-smooth-webapp`, `nextjs-pagespeed`) distilled from 223 timeline posts, 25 threads/code screenshots, 2 X Articles, and 2 `one-time-use.com` prompts.

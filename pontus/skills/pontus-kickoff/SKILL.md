@@ -77,8 +77,9 @@ Read the matching reference before generating files:
    - Tables & charts: `@tanstack/react-table`, `recharts`, `@number-flow/react`
    - Client state & hotkeys: `zustand`, `react-hotkeys-hook` (`⌘S` search, `⌘F` filters, `Esc` clear)
    - AI / Agents (when applicable): Vercel `ai` SDK + `toolpick` (BM25/embedding per-step ~5 tool selector) + `ai-sdk-heal` (message array sanitizer) + `evlog` structured logging.
-3. **API Versioning & Rich Social Previews**:
+3. **API Versioning, DB Query Hygiene & Rich Social Previews**:
    - Version external/public APIs from day one (`/v1/...` or commit-pinned `/${GITHUB_SHA}/...` for skew-free internal deploys).
+   - Index foreign keys and hot filter/sort columns in Drizzle/SQL schemas from commit one; trace API route queries to eliminate N+1 loops and full table scans (see `optimize-api-database-queries` prompt in [references/monorepo-and-configs.md](./references/monorepo-and-configs.md)).
    - If shipping a landing page with product demos, support `og:video` (`Content-Type: video/mp4` + `206 Partial Content` byte-range support).
 
 ---

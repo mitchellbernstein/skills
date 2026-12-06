@@ -38,6 +38,6 @@ curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/insta
 | Upstream source | Author | License |
 | --- | --- | --- |
 | Posts, threads, code snippets & X Articles ([`@pontusab`](https://x.com/pontusab)) | Pontus Abrahamsson ([@pontusab](https://x.com/pontusab)) | MIT |
-| `optimize-ci-speed` & `build-fast-client-react-app` ([prompts.one-time-use.com](https://prompts.one-time-use.com)) | Pontus Abrahamsson ([@pontusab](https://x.com/pontusab)) | MIT |
+| `optimize-ci-speed`, `build-fast-client-react-app`, `optimize-api-database-queries` ([prompts.one-time-use.com](https://prompts.one-time-use.com)) | Pontus Abrahamsson ([@pontusab](https://x.com/pontusab)) | MIT |
 
 Tracked weekly against `@pontusab`'s latest posts; see [`UPSTREAM.md`](UPSTREAM.md).

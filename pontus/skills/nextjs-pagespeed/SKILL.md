@@ -11,10 +11,11 @@ Improve real-user speed and reach 100 PageSpeed on rich Next.js App Router pages
 
 ## Workflow
 
-1. **Establish baseline**: Record the exact route, production/preview URL, mobile vs. desktop profile, current score, Core Web Vitals (`LCP`, `INP`, `CLS`, `FCP`, `TTFB`), and failing audits.
+1. **Establish baseline**: Record the exact route, production/preview URL, mobile vs. desktop profile, current score, gzipped/Brotli initial JS, Core Web Vitals (`LCP`, `INP`, `CLS`, `FCP`, `TTFB`), and failing audits.
 2. **Distinguish lab vs. field**: Separate single-run Lighthouse lab variance from field CrUX data; compare medians across multiple runs when verifying.
 3. **Inspect the route before editing**:
    - Server vs. `"use client"` component boundaries (what ships in the client JS graph?)
+   - Biggest client dependencies and non-first-paint routes/modals that can be lazy-loaded (`next/dynamic`) and prefetched on hover/intent
    - Exact LCP element and its request/render chain (is it gated behind hydration or `opacity: 0`?)
    - `next/image` `sizes`, intermediate `deviceSizes`, quality, and `priority` usage
    - Font files, weights, and `next/font` preloads
