@@ -2,7 +2,7 @@
 # Surgical pack & single-skill installer for https://github.com/mitchellbernstein/skills
 # Examples:
 #   curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- pontus
-#   curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- bun-fast-ci instant-smooth-webapp
+#   curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- speed-up-ci instant-smooth-webapp
 #   curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- --agent codex astra
 #   curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- --list
 
@@ -87,7 +87,7 @@ git clone --quiet --depth 1 --filter=blob:none --sparse "$REPO_URL" "$TMP_DIR/re
 if [ "$LIST_ONLY" -eq 1 ]; then
   git -C "$TMP_DIR/repo" sparse-checkout set pontus/skills shared codex claude/cstack/skills >/dev/null 2>&1
   echo "Packs:"
-  echo "  pontus   (pontus-kickoff, bun-fast-ci, instant-smooth-webapp, nextjs-pagespeed)"
+  echo "  pontus   (pontus-kickoff, speed-up-ci, instant-smooth-webapp, nextjs-pagespeed)"
   echo "  astra    (astra-autonomy, astra-instruction-audit, astra-delegation)"
   echo "  shared   (delegate-to-agent, delegate-to-pi, audit-email-deliverability, record-browser-proof, setup-xai-twilio-cloudflare-sip)"
   echo "  cstack   (103 skills from claude/cstack)"
@@ -116,7 +116,7 @@ for t in $TARGETS; do
     cstack)
       SPARSE_PATHS="$SPARSE_PATHS claude/cstack"
       ;;
-    pontus-kickoff|bun-fast-ci|instant-smooth-webapp|nextjs-pagespeed)
+    pontus-kickoff|speed-up-ci|instant-smooth-webapp|nextjs-pagespeed)
       SPARSE_PATHS="$SPARSE_PATHS pontus/skills/$t"
       ;;
     astra-*)

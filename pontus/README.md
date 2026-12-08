@@ -22,14 +22,14 @@ claude plugin marketplace add mitchellbernstein/skills && claude plugin install 
 | Skill | Use it for | One-liner (`npx skills`) |
 | --- | --- | --- |
 | [`pontus-kickoff`](skills/pontus-kickoff/SKILL.md) | Kick off a fast client React SPA (*Vite + Rolldown + TanStack + StyleX + Redact + CI byte budgets*) or a *Bun + Turborepo + Next.js* monorepo | `npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill pontus-kickoff -g -y` |
-| [`bun-fast-ci`](skills/bun-fast-ci/SKILL.md) | Migrate JS/TS repos to native Bun (`bun test`, `bun check`, `bun lint`, `bun fmt`, isolated `bunfig.toml`) & sub-1-minute CI + `< 9s` git hooks | `npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill bun-fast-ci -g -y` |
+| [`speed-up-ci`](skills/speed-up-ci/SKILL.md) | Speed up CI to `< 1 min` & hooks to `< 9s`: prune low-value tests & dead code, diff-based selection, sharding & native Bun tooling (`bun test/check/lint/fmt`) | `npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill speed-up-ci -g -y` |
 | [`instant-smooth-webapp`](skills/instant-smooth-webapp/SKILL.md) | Make web & Electron/Tauri apps feel instant: `preloadable()` (`~2ms` vs `React.lazy` 300ms), `getPredictedEvents()` & `ForesightJS`, `TanStack DB` + `ElectricSQL`, 0-render drag, `Words`, Hono+R2 skew protection | `npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill instant-smooth-webapp -g -y` |
 | [`nextjs-pagespeed`](skills/nextjs-pagespeed/SKILL.md) | Audit and optimize Next.js App Router sites on Vercel for a real 100 Google PageSpeed score without sacrificing design | `npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill nextjs-pagespeed -g -y` |
 
 Or via `curl | sh` for any single skill (or list of skills) and specific harness (`--agent claude|codex|cursor|agents|antigravity-plugin`):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- bun-fast-ci
+curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- speed-up-ci
 curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- --agent cursor pontus-kickoff instant-smooth-webapp
 ```
 

@@ -12,7 +12,7 @@
 ## Current skills in pack
 
 - `pontus-kickoff` — Greenfield SPA & Bun/Turborepo/Next.js monorepo kickoff
-- `bun-fast-ci` — Native Bun toolchain migration & sub-1-minute CI / local git hooks
+- `speed-up-ci` — Sub-1-minute CI, low-value test & dead-code pruning, local git hooks & native Bun toolchain migration
 - `instant-smooth-webapp` — Perceived zero-latency loading, predictive prefetch, local sync, 0-render gestures & desktop feel
 - `nextjs-pagespeed` — Next.js App Router + Vercel 100 PageSpeed optimization
 
@@ -31,6 +31,7 @@
 
 ## Sync changelog
 
+- **2026-12-08** (`2129704784974524611`): Renamed `bun-fast-ci` → `speed-up-ci` and broadened frontmatter triggers to cover CI speedup, low-value test deletion, dead-code pruning, sharding, and Bun migration.
 - **2026-12-08** (`2129704784974524611`): Added two image-only `@pontusab` prompts recovered from screenshots: low-value test deletion (`2129704784974524611`) into `bun-fast-ci` and media/font/video asset weight + LCP audit (`2128423711384703020`) into `nextjs-pagespeed` and `instant-smooth-webapp`.
 - **2026-12-06** (`2129704784974524611`): Weekly sync across 24 new `@pontusab` posts and 1 new `one-time-use.com` prompt (`optimize-api-database-queries`). Folded Glass (`6m30s → 50s` frontend CI) & OSS `oxlint`/`bun check`/`bun fmt` benchmarks, dead-weight pruning prompt, and Vitest 5.1 `--since-last-run` fallback into `bun-fast-ci`; added initial JS + LCP lazy-load/hover-prefetch audit prompt to `instant-smooth-webapp` and `nextjs-pagespeed`; added DB query/index audit guidance to `pontus-kickoff`.
 - **2026-11-28** (`2126319519157084564`): Initial `pontus` pack (`pontus-kickoff`, `bun-fast-ci`, `instant-smooth-webapp`, `nextjs-pagespeed`) distilled from 223 timeline posts, 25 threads/code screenshots, 2 X Articles, and 2 `one-time-use.com` prompts.

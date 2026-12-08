@@ -175,7 +175,7 @@ skills:
     includes: [skills]
     bundled_skills:
       - pontus-kickoff
-      - bun-fast-ci
+      - speed-up-ci
       - instant-smooth-webapp
       - nextjs-pagespeed
     requires: []
