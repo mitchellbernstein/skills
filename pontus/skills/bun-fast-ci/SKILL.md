@@ -48,6 +48,9 @@ Delete superseded packages and config bloat once parity is verified. If a requir
 **Prune dead weight before optimizing further** (`@pontusab` cleanup pass):
 > Delete everything in this codebase that isn't pulling its weight (dead code, unused dependencies, finished feature flags, duplicate helpers) without changing behavior, then show the before/after.
 
+**Delete low-value tests (`@pontusab` CI cleanup pass; keep Binding Guardrail #3 intact)**:
+> Delete low-value tests. Don't rewrite them, delete them. Targets: snapshots, "renders without crashing", copy and class name checks, "was it called" assertions, over-mocked tests, tests of trivial code, and duplicates of the same path. For each remaining test, name the specific bug it would catch. If you can't, delete it. Show me the before/after test count and runtime.
+
 **Measured real-world benchmarks (`@pontusab`)**:
 - **Glass CI**: frontend CI cut `6m30s → 50s` (`1m50s` backend + frontend combined; `~70h` saved across 745 PRs).
 - **OSS repo speedups**: `oxlint` `~270×` vs ESLint (`@triggerdotdev`), `~132×` (`@t3dotcodes`), `~100×` (`@cap`), `~60×` (`@dubdotco`); `bun check` `~90×` vs `tsc` (`@t3dotcodes`); `bun fmt` `~130×` vs Prettier (`@supabase`); full check `~230×` vs ESLint + Prettier + `tsc` (`@twentycrm`).

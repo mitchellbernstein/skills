@@ -161,10 +161,19 @@ jobs:
 
 ---
 
-## 5. Companion Codebase Diet Prompt & Real-World Benchmarks (`@pontusab`)
+## 5. Companion Cleanup Prompts & Real-World Benchmarks (`@pontusab`)
 
 ### Dead-Weight Pruning Prompt (2026-12-06)
 > Delete everything in this codebase that isn't pulling its weight (dead code, unused dependencies, finished feature flags, duplicate helpers) without changing behavior, then show me the before/after.
+
+### Low-Value Test Deletion Prompt (2026-12-06)
+> Delete low-value tests. Don't rewrite them, delete them.
+>
+> Targets: snapshots, "renders without crashing", copy and class name checks, "was it called" assertions, over-mocked tests, tests of trivial code, and duplicates of the same path.
+>
+> For each remaining test, name the specific bug it would catch. If you can't, delete it.
+>
+> Show me the before/after test count and runtime.
 
 ### Vitest 5.1 Affected-Test Fallback
 If a repository cannot switch off Vitest immediately, Vitest 5.1+ adds `vitest run --since-last-run`, which tracks dependency file `mtime`s since the previous run without requiring Git and keeps re-running previously failed test files until they pass.

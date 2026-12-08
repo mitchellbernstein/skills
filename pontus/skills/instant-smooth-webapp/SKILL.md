@@ -27,6 +27,9 @@ bun run react-doctor scan "$PREVIEW_URL" --trace-out interaction.json.gz
 **One-shot initial bundle & LCP audit (`@pontusab` prompt)**:
 > Do a production build and record the gzipped initial JS and LCP. Find the biggest dependencies and routes, then lazy-load anything not needed on first paint and prefetch it on hover. Verify nothing breaks, then show a before/after table.
 
+**One-shot asset weight & LCP audit (`@pontusab` prompt)**:
+> Find every image, font, and video we ship and record the total asset weight and LCP. Convert images to WebP or AVIF at the right sizes with srcset, lazy-load anything below the fold, preload the LCP image, and subset fonts. Verify nothing looks worse, then show a before/after table.
+
 ---
 
 ## Step 2 — Eliminate Loading & Navigation Latency

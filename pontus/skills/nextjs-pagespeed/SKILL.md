@@ -27,6 +27,9 @@ Improve real-user speed and reach 100 PageSpeed on rich Next.js App Router pages
 6. **Verify build & lint**: Run `bun run build` (or `npm run build`) and `bun lint` / `npm run lint`, inspecting route First Load JS sizes in the Next.js build output.
 7. **Retest the live deployment** with the identical PageSpeed profile and report measured before/after medians.
 
+**One-shot asset weight & LCP audit (`@pontusab` prompt)**:
+> Find every image, font, and video we ship and record the total asset weight and LCP. Convert images to WebP or AVIF at the right sizes with srcset, lazy-load anything below the fold, preload the LCP image, and subset fonts. Verify nothing looks worse, then show a before/after table.
+
 ---
 
 ## Core Optimization Patterns

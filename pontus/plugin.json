@@ -1,7 +1,7 @@
 {
   "name": "pontus",
   "displayName": "Pontus (@pontusab)",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Kick off new fast web apps or speed up existing ones with Pontus Abrahamsson's (@pontusab) Bun, sub-1-minute CI, Next.js 100 PageSpeed, and instant UI smoothness playbooks.",
   "author": {
     "name": "Pontus Abrahamsson (@pontusab)",
