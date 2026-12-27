@@ -64,7 +64,9 @@ Layer intent signals from earliest to latest:
 
 ### 2. Keep Typing & Streaming at 120fps
 - **Fast input + heavy list**: Wrap filter/search terms in `useDeferredValue(query)` so input keystrokes never wait on list filtering or chart re-renders.
-- **Streaming Markdown / AI chat**: Prefer `Words` over heavier streaming markdown renderers (`1.7ms` vs `9.2ms` render cost, `65%` smaller bundle, near-zero dropped frames).
+- **Streaming Markdown & Generative UI**:
+  - Prefer `Words` over heavier streaming markdown renderers (`1.7ms` vs `9.2ms` render cost, `65%` smaller bundle, near-zero dropped frames).
+  - For generative UI, consider `OpenUI` (React components + Zod props composed in a tiny DSL; `~50%` fewer output tokens than A2UI/JSON-render, with streamed instant patches).
 - **Heavy Artifact / Document Viewers**: Load viewer bundles on idle (`requestIdleCallback`), virtualize off-screen pages/rows, and push parsing/highlighting/diffing into **Web Workers**.
 
 ---
@@ -76,7 +78,8 @@ Layer intent signals from earliest to latest:
   - `⌘F` → toggle filter bar
   - `Esc` → clear active input / close overlay and return focus cleanly
 - **`Cmd+K` Command Palette**:
-  - Prefetch palette index by default after idle; keep fresh via SSE or lightweight polling.
+  - Prefetch palette index and tab content by default after idle; keep fresh via SSE or lightweight polling.
+  - Extend `Cmd+K` with tabs and contextual content, URL-based deep links (from chats/notifications), and context-aware placeholder text so everything is one click away.
   - Scope top actions contextually to the current page/selection.
   - Open with zero/minimal animation on keyboard shortcut and subtle background blur.
 - **Rich Composer (Chat / Comments / Docs)**:

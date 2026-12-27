@@ -14,7 +14,7 @@ Choose the track that matches the product before creating files (ask the user in
 | Track | Best For | Core Stack |
 | :--- | :--- | :--- |
 | **Track A: Fast Client SPA ("Glass" Stack)** | Authenticated workspaces, real-time apps, desktop-feel web tools | Bun + Vite (Rolldown) + React 19 (Compiler) + TanStack Router & Query + StyleX + optional TanStack Redact / ElectricSQL |
-| **Track B: Full-Stack Monorepo ("Midday" / SaaS Stack)** | Marketing + SaaS apps, multi-surface products (web + API + CLI + MCP) | Bun Workspaces + Turborepo + Next.js (App Router, RSC default) + Hono or tRPC + Drizzle/Supabase + shadcn/ui + Tailwind + nuqs |
+| **Track B: Full-Stack Monorepo ("Midday" / SaaS Stack)** | Marketing + SaaS apps, multi-surface products (web + API + CLI + MCP) | Bun Workspaces + Turborepo + Next.js (App Router, RSC default) + Hyper (Bun-native) or Hono/tRPC + Drizzle/Supabase + shadcn/ui + Tailwind + nuqs |
 
 Read the matching reference before generating files:
 - For **Track A**, read [references/fast-client-react-prompt.md](./references/fast-client-react-prompt.md).
@@ -67,12 +67,12 @@ Read the matching reference before generating files:
 ### Track B: Full-Stack Monorepo ("Midday" / SaaS Stack)
 1. **Directory structure**:
    - `apps/web` (Next.js App Router — Server Components by default; `"use client"` pushed to smallest interactive leaf)
-   - `apps/api` (Hono, tRPC, or source-distributed Bun routes via `Hyper`, independently deployable with its own `test/`)
+   - `apps/api` (Hyper via `bun create hyper` for Bun-native source-in-repo AOT APIs, Hono for edge/multi-runtime, or tRPC — independently deployable with its own `test/`)
    - `packages/core` (shared domain logic, Drizzle schemas, Zod validators — explicit public exports in `package.json`)
    - `packages/ui` (shared `shadcn/ui` primitives + Tailwind tokens)
 2. **Preferred library defaults** (only install what the app needs now):
    - Validation & forms: `zod` + `react-hook-form`
-   - Data & RPC: `tRPC` + `@tanstack/react-query` (prefetch in RSC, hydrate on client) or `Hono` typed RPC
+   - Data & RPC: `Hyper` (`bun create hyper` + `hyper add agent-rules` + `https://hyperjs.ai/mcp`, `0` deps, `src/hyper/` owned in git, `524k req/s` AOT binary, per-package `µs/req` & `KB` delta) for Bun APIs; `tRPC` + `@tanstack/react-query` (prefetch in RSC, hydrate on client) or `Hono` typed RPC for edge/Next-coupled apps; Next.js 16.5+ `experimental.goRoutes` (`route.go`/`proxy.go`) when Next.js routes need Go throughput
    - URL state: `nuqs`
    - Tables & charts: `@tanstack/react-table`, `recharts`, `@number-flow/react`
    - Client state & hotkeys: `zustand`, `react-hotkeys-hook` (`⌘S` search, `⌘F` filters, `Esc` clear)

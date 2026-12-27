@@ -1,18 +1,20 @@
 ---
 name: nextjs-pagespeed
-description: "Audits and optimizes Next.js App Router sites (especially on Vercel) to achieve a 100 Google PageSpeed Insights score without killing visual design, based on Pontus Abrahamsson's (@pontusab) Ramp Labs PageSpeed SKILL.md. Use when investigating or fixing PageSpeed scores, Core Web Vitals, LCP, INP, CLS, render-blocking CSS/fonts, next/image sizing, RSC client boundaries, or caching."
+description: "Audits and optimizes Next.js App Router sites (especially on Vercel) to achieve a 100 Google PageSpeed Insights score without killing visual design, based on Pontus Abrahamsson's (@pontusab) Ramp Labs PageSpeed SKILL.md and Lighthouse design-lock loop. Use when investigating or fixing PageSpeed scores, Core Web Vitals, LCP, INP, CLS, render-blocking CSS/fonts, next/image sizing, RSC client boundaries, experimental.goRoutes, or caching."
 ---
 
 # Next.js 100 PageSpeed — Without Killing Your Design (`@pontusab`)
 
-Improve real-user speed and reach 100 PageSpeed on rich Next.js App Router pages (heroes, custom fonts, animations, charts, MDX, 3D scenes) without stripping away visual craft.
+Improve real-user speed and reach 100 PageSpeed on rich Next.js App Router pages (heroes, custom fonts, animations, charts, MDX, 3D scenes) without stripping away visual craft (e.g., `ramp.design`: Performance `40 → 100`, LCP `3.7s → 0.5s`, TBT `27,870ms → 30ms`, CLS `0`).
+
+Read [references/lighthouse-design-lock.md](./references/lighthouse-design-lock.md) for `@pontusab`'s automated 3-run median `lh.sh` harness, Playwright `design-lock.spec.ts` visual regression lock (`maxDiffPixelRatio: 0.001` at `390×844` and `1440×900`), and `PERF.md` one-fix-at-a-time loop.
 
 ---
 
 ## Workflow
 
-1. **Establish baseline**: Record the exact route, production/preview URL, mobile vs. desktop profile, current score, gzipped/Brotli initial JS, Core Web Vitals (`LCP`, `INP`, `CLS`, `FCP`, `TTFB`), and failing audits.
-2. **Distinguish lab vs. field**: Separate single-run Lighthouse lab variance from field CrUX data; compare medians across multiple runs when verifying.
+1. **Establish baseline + visual lock**: Record the exact route, production/preview URL (never dev-server numbers), mobile vs. desktop **3-run median** scores (`lh.sh`), gzipped/Brotli initial JS, Core Web Vitals (`LCP`, `INP`, `CLS`, `FCP`, `TTFB`), and failing audits into `PERF.md`. Snapshot key viewports with Playwright `design-lock.spec.ts` before editing so any visual drift fails immediately.
+2. **Distinguish lab vs. field**: Separate single-run Lighthouse lab variance from field CrUX data; compare medians across 3 runs when verifying.
 3. **Inspect the route before editing**:
    - Server vs. `"use client"` component boundaries (what ships in the client JS graph?)
    - Biggest client dependencies and non-first-paint routes/modals that can be lazy-loaded (`next/dynamic`) and prefetched on hover/intent
@@ -22,10 +24,10 @@ Improve real-user speed and reach 100 PageSpeed on rich Next.js App Router pages
    - Render-blocking CSS and third-party scripts
    - Synchronous layout reads or scroll listeners during startup/hydration
    - Explicit dimensions and layout-shift (`CLS`) culprits
-4. **Prioritize by real user impact**: `LCP` → `INP` → `CLS` → transferred JS/image/font bytes → cache headers.
-5. **Apply the smallest surgical change** that eliminates each measured bottleneck.
+4. **Prioritize by real user impact**: Sort audits by `metricSavings.LCP + FCP + TBT` (`LCP` → `INP` → `CLS` → transferred JS/image/font bytes → cache headers).
+5. **One fix at a time + design lock**: Apply one surgical change, rebuild, run `design-lock.spec.ts` and key interactions, and re-run `lh.sh`. Keep only fixes that clearly move the median or target metric without visual/functional regression; if 3 fixes fail in a row, stop guessing, inspect `lcp-phases-insight` in a trace, and re-check official framework docs.
 6. **Verify build & lint**: Run `bun run build` (or `npm run build`) and `bun lint` / `npm run lint`, inspecting route First Load JS sizes in the Next.js build output.
-7. **Retest the live deployment** with the identical PageSpeed profile and report measured before/after medians.
+7. **Retest the live deployment** with `pagespeedonline/v5/runPagespeed` for both `mobile` and `desktop` and record before/after medians in `PERF.md`.
 
 **One-shot asset weight & LCP audit (`@pontusab` prompt)**:
 > Find every image, font, and video we ship and record the total asset weight and LCP. Convert images to WebP or AVIF at the right sizes with srcset, lazy-load anything below the fold, preload the LCP image, and subset fonts. Verify nothing looks worse, then show a before/after table.
@@ -92,6 +94,9 @@ const nextConfig = {
   ```
   *(Always rename or content-hash any file served with `immutable` when its bytes change.)*
 - Ensure semantic landmarks, accessible chart labels, contrast ratios, explicit media dimensions, and `@media (prefers-reduced-motion: reduce)` are intact.
+
+### 9. Hot API / Proxy Paths in Next.js 16.5+ (`experimental.goRoutes`)
+- When Next.js API routes (`route.ts`) or middleware (`proxy.ts`) become a TTFB or throughput bottleneck alongside React RSC pages, Next.js 16.5+ supports `experimental.goRoutes`: port hot handlers to `route.go` (standard `net/http` `GET`/`POST` handlers) and `proxy.go` while keeping React pages untouched, benchmarking p99 latency and req/s before/after.
 
 ---
 

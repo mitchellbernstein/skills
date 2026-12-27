@@ -32,7 +32,7 @@ Install **only** the pack or individual skill you want—without pulling unrelat
 ### Packs
 
 ```sh
-# Pontus pack (all 4 Bun / fast CI / PageSpeed / smooth web app skills):
+# Pontus pack (all 5 Bun / fast CI / fast API / PageSpeed / smooth web app skills):
 npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus -g -y
 # or without Node:
 curl -fsSL https://raw.githubusercontent.com/mitchellbernstein/skills/main/install.sh | sh -s -- pontus
@@ -53,6 +53,7 @@ claude plugin marketplace add mitchellbernstein/skills && claude plugin install 
 # Pontus skills (pick any one):
 npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill pontus-kickoff -g -y
 npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill speed-up-ci -g -y
+npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill speed-up-api -g -y
 npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill instant-smooth-webapp -g -y
 npx skills add https://github.com/mitchellbernstein/skills/tree/main/pontus --skill nextjs-pagespeed -g -y
 
@@ -102,7 +103,7 @@ metadata.
 | [record-browser-proof](shared/record-browser-proof/SKILL.md) | Record browser verification tied to the tested revision. | All four |
 | [setup-xai-twilio-cloudflare-sip](shared/setup-xai-twilio-cloudflare-sip/SKILL.md) | Set up or debug xAI phone routing through Twilio and optional Cloudflare Workers. | All four |
 | [cstack](claude/cstack/README.md) | Claude Code plugin: unofficial port of Cursor's pstack family (103 skills, 17 agents, hooks). **Not original work: see [Attribution](#attribution).** | Claude Code |
-| [pontus](pontus/README.md) | Skill pack & plugin (`pontus-kickoff`, `speed-up-ci`, `instant-smooth-webapp`, `nextjs-pagespeed`) distilled from [@pontusab](https://x.com/pontusab). **See [Attribution](#attribution).** | All four + Claude plugin |
+| [pontus](pontus/README.md) | Skill pack & plugin (`pontus-kickoff`, `speed-up-ci`, `speed-up-api`, `instant-smooth-webapp`, `nextjs-pagespeed`) distilled from [@pontusab](https://x.com/pontusab). **See [Attribution](#attribution).** | All four + Claude plugin |
 
 "All four" means Codex, Claude Code, Cursor, and Grok Build.
 
@@ -166,5 +167,5 @@ Install only delegate-to-agent from https://github.com/mitchellbernstein/skills 
 ### Install the `pontus` pack (Bun, fast CI & smooth web apps)
 
 ```text
-Install the pontus skill pack (pontus-kickoff, speed-up-ci, instant-smooth-webapp, and nextjs-pagespeed) from https://github.com/mitchellbernstein/skills/tree/main/pontus/skills into my skills directory, including all bundled references/ files, while preserving existing skills.
+Install the pontus skill pack (pontus-kickoff, speed-up-ci, speed-up-api, instant-smooth-webapp, and nextjs-pagespeed) from https://github.com/mitchellbernstein/skills/tree/main/pontus/skills into my skills directory, including all bundled references/ files, while preserving existing skills.
 ```

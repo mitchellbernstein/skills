@@ -1,8 +1,8 @@
 {
   "name": "pontus",
   "displayName": "Pontus (@pontusab)",
-  "version": "0.2.0",
-  "description": "Kick off new fast web apps or speed up existing ones with Pontus Abrahamsson's (@pontusab) Bun, sub-1-minute CI, Next.js 100 PageSpeed, and instant UI smoothness playbooks.",
+  "version": "0.3.0",
+  "description": "Kick off new fast web apps and Bun/Hyper APIs or speed up existing CI, APIs, Next.js PageSpeed, and UI smoothness with Pontus Abrahamsson's (@pontusab) playbooks.",
   "author": {
     "name": "Pontus Abrahamsson (@pontusab)",
     "url": "https://x.com/pontusab"
@@ -12,6 +12,7 @@
   "suggestedPrompts": [
     "Kick off a new fast web app or Bun monorepo using pontus-kickoff",
     "Speed up CI, prune low-value tests, and migrate to Bun with speed-up-ci",
+    "Speed up slow APIs or build a Bun-native Hyper API with speed-up-api",
     "Audit this app for instant navigation and smooth interactions with instant-smooth-webapp"
   ]
 }

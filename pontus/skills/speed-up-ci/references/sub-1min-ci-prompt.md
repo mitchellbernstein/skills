@@ -152,10 +152,10 @@ jobs:
       - name: Run impacted tests on PR or full suite on main
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE=$(git merge-base origin/${{ github.base_ref }} HEAD)
-            bun test --changed="$BASE" --randomize
+            BASE=$(git merge-base HEAD origin/${{ github.base_ref }})
+            bun test --parallel --isolate=modules --changed="$BASE" --pass-with-no-tests --randomize
           else
-            bun test --randomize
+            bun test --parallel --isolate=modules --randomize
           fi
 ```
 
@@ -179,7 +179,10 @@ jobs:
 If a repository cannot switch off Vitest immediately, Vitest 5.1+ adds `vitest run --since-last-run`, which tracks dependency file `mtime`s since the previous run without requiring Git and keeps re-running previously failed test files until they pass.
 
 ### Measured Benchmarks Shared by `@pontusab` (Nov–Dec 2026)
-- **Glass production CI**: frontend CI `6m30s → 50s`, backend + frontend `1m50s` (`~70` hours eliminated across `745` PRs at 1 run/PR).
+- **Glass production CI** (`glass.ramp.com/news/how-we-made-our-ci-3x-faster`):
+  - Full CI `6m → 1m50s` (`~70` hours eliminated across `745` PRs); frontend `fmt + lint + check + build` `47s`, whole frontend answer `~50s`.
+  - Repo-wide checks: `oxfmt 1.75s → bun fmt --check . 0.17s`; `oxlint 1.25s → bun lint --deny-warnings . 0.45s` (caught 83 + 4 extra issues); `tsc 4.8s → bun check -p tsconfig.json 1.1s`.
+  - Full 4,600-test frontend suite: Vitest `1:50` × 9 machines → `bun test --parallel --isolate=modules` `0:42` × 4 machines (`4:48 → 3:17 → 2:37` on 17-core after `jsdom` `getComputedStyle` selector indexing patch; `72m → 34m` CPU).
 - **OSS repo comparisons**:
   - `oxlint` vs ESLint: `~270×` (`@triggerdotdev`), `~132×` (`@t3dotcodes`), `~100×` (`@cap`), `~60×` (`@dubdotco`)
   - `bun check` vs `tsc`: `~90×` (`@t3dotcodes`)
